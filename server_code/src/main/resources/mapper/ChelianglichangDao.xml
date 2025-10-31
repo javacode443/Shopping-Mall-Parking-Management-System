@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.ChelianglichangDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.ChelianglichangEntity" id="chelianglichangMap">
+        <result property="cheweibianhao" column="cheweibianhao"/>
+        <result property="cheweiweizhi" column="cheweiweizhi"/>
+        <result property="cheweimingcheng" column="cheweimingcheng"/>
+        <result property="xiaoshijiage" column="xiaoshijiage"/>
+        <result property="tingcheshijian" column="tingcheshijian"/>
+        <result property="tingchefei" column="tingchefei"/>
+        <result property="yonghuzhanghao" column="yonghuzhanghao"/>
+        <result property="yonghuxingming" column="yonghuxingming"/>
+        <result property="chepaihao" column="chepaihao"/>
+        <result property="lichangshijian" column="lichangshijian"/>
+        <result property="ispay" column="ispay"/>
+        <result property="sfsh" column="sfsh"/>
+        <result property="shhf" column="shhf"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.ChelianglichangView" >
+
+		SELECT  chelianglichang.* FROM chelianglichang  chelianglichang 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.ChelianglichangView" >
+		SELECT * FROM chelianglichang  chelianglichang <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
